@@ -10,20 +10,21 @@ namespace StudentCRUD.Controllers
     [ApiController]
     public class AuthController : ControllerBase
     {
-        private readonly AuthRepository _repo;
+        private readonly IAuthRepository _repo;
 
-        public AuthController(AuthRepository repo)
+        public AuthController(IAuthRepository repo)
         {
             _repo = repo;
         }
 
-        [HttpPost]
+        [HttpPost("register")]
         public async Task<IActionResult> Register(RegisterDTO dto)
         {
             await _repo.RegisterAsync(dto);
             return Ok("User Registered");
         }
 
+        [HttpPost("login")]
         public async Task<IActionResult> Login(LoginDTO dto)
         {            
             return Ok(_repo.LoginAsync(dto));

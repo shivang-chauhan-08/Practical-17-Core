@@ -24,7 +24,7 @@ namespace StudentCRUD.Repository
         public async Task RegisterAsync(RegisterDTO dto)
         {
             var user = _context.Users.FirstOrDefault(x => x.Email == dto.Email);
-            if (user == null)
+            if (user != null)
             {
                 throw new Exception("User Already Exists !!");
             }
