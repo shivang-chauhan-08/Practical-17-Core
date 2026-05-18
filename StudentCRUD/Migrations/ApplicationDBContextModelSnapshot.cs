@@ -36,6 +36,18 @@ namespace StudentCRUD.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Roles");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            RoleName = "Admin"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            RoleName = "User"
+                        });
                 });
 
             modelBuilder.Entity("StudentCRUD.Model.Entities.Student", b =>
